@@ -1,0 +1,13 @@
+[Unit]
+Description=x86Sim hub and remote MCP server over Tailscale
+After=network-online.target
+
+[Service]
+Type=simple
+LimitNOFILE=65536
+ExecStart=/home/felipe/.local/bin/x86sim serve run --listen 127.0.0.1:7380 --tailscale --ts-port 8443
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

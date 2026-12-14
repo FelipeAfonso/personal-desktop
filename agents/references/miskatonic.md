@@ -28,3 +28,10 @@ configured here; verify access when needed.
 For remote operations, read `fleet.md`. Rlyeh's checkout is
 `~/code/personal/personal-server`, including when reached over SSH. It uses
 NixOS and must be changed through its flake, not through imperative installs.
+
+`x86sim` is installed at `~/.local/bin/x86sim` (AppImage under
+`~/.local/opt/x86sim/`) and served over Tailscale port 8443 by the tracked user
+unit `x86sim-serve.service` (`LimitNOFILE=65536`). It relies on `zip` from
+pacman, `tailscale set --operator=felipe`, the `~/.local/bin/xcodegen` symlink,
+and the `~/.config/swiftpm -> ~/.swiftpm` symlink so systemd and SSH shells
+share the Darwin SDK. Read `ios-sim.md` for device names and test workflows.
