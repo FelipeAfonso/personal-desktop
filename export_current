@@ -45,6 +45,16 @@ mkdir -p "$HOME/.claude" "$HOME/.gemini/config" "$HOME/.config/opencode"
 { cat ./agents/claude-global.md; echo; cat ./agents/models.md; echo; cat ./agents/workflow.md; echo; cat ./agents/miskatonic-agents.md; } > "$HOME/.claude/CLAUDE.md"
 # Antigravity (agy) loads global rules from ~/.gemini/config.
 { cat ./agents/antigravity-global.md; echo; cat ./agents/models.md; echo; cat ./agents/workflow.md; echo; cat ./agents/miskatonic-agents.md; } > "$HOME/.gemini/config/AGENTS.md"
+# T3 Code gives Antigravity its own --gemini-dir and links skills and
+# mcp_config.json from ~/.gemini/config, but omits AGENTS.md.
+t3_agy_root="${T3CODE_HOME:-$HOME/.t3}/userdata/providers/antigravity"
+if [ -d "$t3_agy_root" ] && [ ! -L "$t3_agy_root" ]; then
+  for instance in "$t3_agy_root"/*; do
+    if [ -d "$instance" ] && [ ! -L "$instance" ] && [ -d "$instance/config" ] && [ ! -L "$instance/config" ]; then
+      ln -sfn "$HOME/.gemini/config/AGENTS.md" "$instance/config/AGENTS.md"
+    fi
+  done
+fi
 # The Codex prompt was retired with the OpenAI models.
 rm -f "$HOME/.codex/AGENTS.md"
 { cat ./agents/opencode-global.md; echo; cat ./agents/models.md; echo; cat ./agents/workflow.md; echo; cat ./agents/miskatonic-agents.md; } > "$HOME/.config/opencode/AGENTS.md"
