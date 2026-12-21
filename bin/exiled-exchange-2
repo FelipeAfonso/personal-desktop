@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Open Exiled Exchange 2 in the browser, without the in-game overlay, from the
+# newest AppImage. AppImageLauncher's generated desktop entry is regenerated
+# on every update (dropping any custom flags), so the stable
+# exiled-exchange-2.desktop entry points here instead.
+set -euo pipefail
+
+# The app is single-instance: a second launch exits without opening anything.
+# If it is already running, open its UI. The port is random on each start.
+# Linux truncates process names to 15 characters.
+port="$(ss -ltnpH | sed -nE '/"exiled-exchange"/s/.*127\.0\.0\.1:([0-9]+).*/\1/p' | head -n1)"
+if [[ -n "${port}" ]]; then
+  exec xdg-open "http://localhost:${port}/index.html"
+fi
+
+appimage="$(ls -t "$HOME"/Applications/Exiled-Exchange-2-*.AppImage 2>/dev/null | head -n1 || true)"
+if [[ -z "${appimage}" ]]; then
+  notify-send "Exiled Exchange 2" "No Exiled-Exchange-2 AppImage found in ~/Applications" 2>/dev/null || true
+  echo "No Exiled-Exchange-2 AppImage found in ~/Applications" >&2
+  exit 1
+fi
+
+exec "${appimage}" --no-overlay "$@"

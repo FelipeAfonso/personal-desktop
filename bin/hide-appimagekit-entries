@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # AppImageLauncher regenerates desktop entries on every app update, without
 # the custom flags our stable entries carry (t3code-keyring.desktop,
-# awakened-poe-trade.desktop). Hide the generated entries so launchers
-# (rofi drun) only show the stable ones.
+# awakened-poe-trade.desktop, exiled-exchange-2.desktop). Hide the generated
+# entries so launchers (rofi drun) only show the stable ones.
 # NoDisplay must live in the [Desktop Entry] section, so insert it right
 # after that header — appending would land it in the trailing
 # [Desktop Action ...] section where it has no effect.
 shopt -s nullglob
-for f in "$HOME"/.local/share/applications/appimagekit_*{T3_Code,Awakened_PoE_Trade}*.desktop; do
+for f in "$HOME"/.local/share/applications/appimagekit_*{T3_Code,Awakened_PoE_Trade,Exiled_Exchange_2}*.desktop; do
   sed -n '/^\[Desktop Entry\]/,/^\[/p' "$f" | grep -q '^NoDisplay=true' ||
     sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$f"
 done
