@@ -15,6 +15,7 @@
     "custom/temps",
     "custom/health",
     "custom/yog",
+    "custom/tindalos",
     "clock",
   ],
   "hyprland/workspaces": {
@@ -91,6 +92,15 @@
     "format": "{text}",
     "interval": 60,
     "max-length": 48,
+  },
+  "custom/tindalos": {
+    "exec": "$HOME/.local/bin/tindalos waybar",
+    "on-click": "$HOME/.local/bin/tindalos panel",
+    "on-click-right": "xdg-open https://192.168.0.1",
+    "return-type": "json",
+    "format": "{text}",
+    "interval": 5,
+    "signal": 9,
   },
   "hyprland/window": {
     "separate-outputs": true,

@@ -78,6 +78,7 @@ button:hover {
 #custom-temps,
 #custom-health,
 #custom-yog,
+#custom-tindalos,
 #pulseaudio,
 #wireplumber,
 #custom-media,
@@ -216,6 +217,28 @@ label:focus {
 
 #custom-yog.stale,
 #custom-yog.offline {
+    font-style: italic;
+    color: alpha(@foreground, 0.6);
+}
+
+/* tindalos: active WAN indicator. Quiet on Speedy, highlighted on Starlink or divergence. */
+#custom-tindalos.starlink {
+    background-color: @color4;
+    color: @background;
+}
+
+#custom-tindalos.divergent {
+    background-color: @color3;
+    color: @background;
+}
+
+#custom-tindalos.no-route {
+    background-color: @color1;
+    color: @background;
+}
+
+#custom-tindalos.switching,
+#custom-tindalos.unknown {
     font-style: italic;
     color: alpha(@foreground, 0.6);
 }
