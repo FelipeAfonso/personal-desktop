@@ -16,14 +16,15 @@ Use separate worktrees for concurrent writers. Read-only workers can share a
 checkout. Don't create thin wrapper agents when a direct CLI call suffices.
 Select a bucket and set its model and effort explicitly. Use the current
 bucket table in the global instructions; do not infer effort from the model's
-name or apply a blanket setting. Opus uses high, or medium for light work,
-and never xhigh or above. Neon uses high for Implementation and medium for
-Routine. Neon wrappers may use low.
+name or apply a blanket setting. Opus uses high for Reasoning and Product,
+or medium for light work, and medium for Implementation. It never uses xhigh or
+above. Neon uses high for Business and for Implementation work it takes over,
+and medium for Routine. Neon wrappers may use low.
 
-Neon workers only implement settled instructions. Give them acceptance
-criteria and return unresolved decisions to Reasoning. Use Reasoning for
-substantive technical review and Product for user-facing review; both are
-Opus, in a session that did not write the change.
+Neon workers only carry out settled instructions. Give them acceptance
+criteria, plus facts and audience for copy, and return unresolved decisions to
+Reasoning. Use Reasoning for substantive technical review and Product for
+user-facing review; both are Opus, in a session that did not write the change.
 
 Check recent usage when it could affect model selection:
 `~/.agents/skills/pr-review/scripts/agent-usage` prints the weekly allowance
@@ -34,10 +35,17 @@ healthy worker on its task. Never switch to paid overages automatically.
 ## From Claude
 
 Use the client's supported Claude model and effort parameters for Opus, with
-the full id `claude-opus-5-6`. If a tool takes only the `opus` alias, check
-what it resolves to first. In T3 Code, start Neon with `delegate_task` on the
-Antigravity provider. Anywhere else, call the Antigravity CLI through Bash. Put
-`-p` last, because it takes the next argument as the prompt:
+the full id `claude-opus-5-6`. Claude Code's Agent tool takes only the `opus`
+alias, which can resolve to an older version. When the session itself runs Opus
+5.6, omit the tool's model so the subagent inherits it, and set its `effort` to
+the bucket's. Otherwise use `delegate_task` in T3 Code, or run the `claude -p`
+command under "From Antigravity or OpenCode" at the bucket's effort. That
+command is read-only; for edits, drop its `--permission-mode` and `--tools`
+flags and follow the editing guidance after it.
+
+In T3 Code, start Neon with `delegate_task` on the Antigravity provider.
+Anywhere else, call the Antigravity CLI through Bash. Put `-p` last, because it
+takes the next argument as the prompt:
 
 ```sh
 agy --model <newest neon id for the effort> --output-format json \
