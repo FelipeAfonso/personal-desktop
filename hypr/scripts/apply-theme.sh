@@ -8,11 +8,9 @@
 hyprctl reload
 
 # --- Waybar ---
-# Kill and restart to pick up new colors.css
-pkill waybar
-sleep 0.3
-waybar &
-disown
+# Reloads colors.css by itself (reload_style_on_change). Do not restart it here:
+# a quick kill and relaunch can drop tray icons. Only start it if it is down.
+pgrep -x waybar >/dev/null || { waybar & disown; }
 
 # --- Dunst ---
 # Restart to pick up new dunstrc

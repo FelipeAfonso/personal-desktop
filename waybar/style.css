@@ -1,212 +1,139 @@
 /* Import wallust-generated color definitions */
 @import "colors.css";
 
+/* One pill style for every top-level module or group. Fills mean "look at this":
+   active workspace, urgent, a commitment coming up, a WAN problem. */
+
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
-    font-family: Geist Mono, FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 18px;
+    font-family: "Geist Mono", "Symbols Nerd Font", sans-serif;
+    font-size: 16px;
+    min-height: 0;
 }
 
 window#waybar {
     background-color: transparent;
-    /* border-bottom: 3px solid rgba(100, 114, 125, 0.5); */
     color: @foreground;
-    transition-property: background-color;
-    transition-duration: .5s;
 }
 
 window#waybar.hidden {
     opacity: 0.2;
 }
 
-window#waybar.termite {
-    background-color: @color0;
-}
-
-window#waybar.chromium {
-    background-color: @color0;
-    border: none;
-}
-
-button {
-    border: 0px none;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-button:hover {
-    background: inherit;
-}
-
-#workspaces {
-    background-color: alpha(@background, 0.45);
-    border-radius: 6px;
-}
-
-#workspaces button {
-    padding: 3px 5px;
-    margin-right: 2px;
-    background-color: transparent;
-    border-radius: 6px;
-    color: @color7;
-}
-
-#workspaces button:hover {
-    background-color: @color4;
-}
-
-#workspaces button.active {
-    background-color: @color6;
-    color: @background;
-    /* box-shadow: inset 0 -3px #ffffff; */
-}
-
-#workspaces button.urgent {
-    background-color: @color1;
-}
-
-#submap {
-    background-color: @color8;
-    box-shadow: inset 0 -3px @foreground;
-}
-
-
-#window,
-#clock,
-#cpu,
-#memory,
-#custom-temps,
-#custom-health,
-#custom-yog,
-#custom-tindalos,
-#pulseaudio,
-#wireplumber,
-#custom-media,
+#workspaces,
+#submap,
 #mpris,
-#submap {
-    margin-top: 8px;
-    margin-bottom: 8px;
-    padding: 2px 10px;
-    border-radius: 6px;
-    /* background-color: #60a5fa; */
-    background-color: alpha(@background, 0.45);
+#window,
+#custom-yog,
+#system,
+#audio,
+#status,
+#tray,
+#clock {
+    margin: 8px 0;
+    padding: 0 12px;
+    border-radius: 8px;
+    background-color: alpha(@background, 0.82);
     color: @foreground;
 }
 
-
-
-#tray {
-    margin-top: 8px;
-    margin-bottom: 8px;
-    padding: 8px;
-    border-radius: 6px;
-    background-color: alpha(@background, 0.45);
+/* Line the outer pills up with Hyprland's gaps_out. */
+#workspaces {
+    margin-left: 20px;
+    padding: 0 4px;
 }
 
+#clock {
+    margin-right: 20px;
+}
 
-box.module:hover {
-    background-color: @color7;
+/* No empty pill on an empty workspace. */
+window#waybar.empty #window {
+    background-color: transparent;
+}
+
+#workspaces button {
+    min-width: 20px;
+    margin: 4px 2px;
+    padding: 0 4px;
+    border: none;
+    border-radius: 5px;
+    box-shadow: none;
+    text-shadow: none;
+    background: transparent;
+    color: @foreground;
+}
+
+#workspaces button.empty {
+    color: alpha(@foreground, 0.45);
+}
+
+#workspaces button:hover {
+    background: alpha(@foreground, 0.15);
+}
+
+#workspaces button.active {
+    background: @color6;
+    color: @background;
+}
+
+#workspaces button.urgent,
+#submap {
+    background: @color12;
+    color: @background;
+}
+
+#mpris.paused {
+    color: alpha(@foreground, 0.6);
+}
+
+/* Modules inside a group share its pill. */
+#memory,
+#custom-temps,
+#custom-health {
+    margin-left: 16px;
+}
+
+#custom-temps.critical {
+    color: @color12;
+    font-weight: 700;
+}
+
+#pulseaudio-slider {
+    margin-right: 12px;
 }
 
 #pulseaudio-slider slider {
-    min-height: 0px;
-    min-width: 0px;
+    min-width: 0;
+    min-height: 0;
     opacity: 0;
     background-image: none;
-    border: 2px solid @foreground;
-    background-color: @color2;
+    border: none;
     box-shadow: none;
 }
 
 #pulseaudio-slider trough {
-    min-height: 14px;
-    min-width: 100px;
-    border-radius: 6px;
-    background-color: alpha(@background, 0.65);
+    min-width: 120px;
+    min-height: 8px;
     border: none;
+    border-radius: 4px;
+    background-color: alpha(@foreground, 0.2);
 }
 
 #pulseaudio-slider highlight {
-    min-width: 10px;
-    border-radius: 6px;
-    border-color: @color3;
-    background-color: @color3;
-}
-
-#workspaces {
-    margin: 10px 20px;
-}
-
-#clock {
-    font-weight: 700;
-    border-radius: 6px;
-}
-
-label:focus {
-    background-color: @color0;
-}
-
-#clock {
-    font-weight: 600;
-    margin-right: 20px;
-}
-
-#custom-media {
-    background-color: @color2;
-    color: @background;
-    min-width: 100px;
-}
-
-#custom-media.custom-spotify {
-    background-color: @color2;
-}
-
-#custom-media.custom-vlc {
-    background-color: @color3;
-}
-
-/* #mpd {
-    background-color: #66cc99;
-    color: #2a5c45;
-}
-
-#mpd.disconnected {
-    background-color: #f53c3c;
-}
-
-#mpd.stopped {
-    background-color: #90b1b1;
-}
-
-#mpd.paused {
-    background-color: #51a37a;
-} */
-
-#mpris.playing {
-    background-color: @color2;
-    color: @background;
-}
-
-#mpris.paused,
-#mpris.stopped {
-    background-color: alpha(@background, 0.45);
-    color: @foreground;
-}
-
-#custom-health.active {
-    background-color: @color2;
-    color: @background;
+    min-height: 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: @color6;
 }
 
 #custom-health.inactive {
-    background-color: alpha(@background, 0.45);
-    color: @foreground;
+    opacity: 0.45;
 }
 
 /* yog: next commitment. Quiet by default, filled when it is close or running. */
 #custom-yog.soon,
 #custom-yog.now {
-    background-color: @color2;
+    background-color: @color6;
     color: @background;
 }
 
@@ -221,20 +148,15 @@ label:focus {
     color: alpha(@foreground, 0.6);
 }
 
-/* tindalos: active WAN indicator. Quiet on Speedy, highlighted on Starlink or divergence. */
-#custom-tindalos.starlink {
-    background-color: @color4;
-    color: @background;
-}
-
+/* tindalos: active WAN. Colored text on Starlink or divergence. */
+#custom-tindalos.starlink,
 #custom-tindalos.divergent {
-    background-color: @color3;
-    color: @background;
+    color: @color12;
 }
 
 #custom-tindalos.no-route {
-    background-color: @color1;
-    color: @background;
+    color: @color12;
+    font-weight: 700;
 }
 
 #custom-tindalos.switching,

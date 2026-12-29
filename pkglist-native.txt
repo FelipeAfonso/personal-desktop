@@ -166,6 +166,7 @@ power-profiles-daemon
 pv
 python
 python-defusedxml
+python-gobject
 python-packaging
 qbittorrent
 qemu-base
@@ -200,6 +201,7 @@ ttf-dejavu
 ttf-liberation
 ttf-meslo-nerd
 ttf-opensans
+ttf-nerd-fonts-symbols
 ufw
 unrar
 unzip

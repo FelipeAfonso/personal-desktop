@@ -1,30 +1,42 @@
 {
   "layer": "top",
-  "height": 36,
+  "height": 48,
   "spacing": 8,
-  "modules-left": ["hyprland/workspaces"],
+  // Pick up new wallust colors in place. Restarting waybar instead races tray
+  // apps re-registering, and the loser's icon stays missing (Wispr Flow).
+  "reload_style_on_change": true,
+  // GTK pushes the center off-center once either side is wider than half the
+  // screen minus half the title. Text modules carry max-length for that reason.
+  "modules-left": ["hyprland/workspaces", "hyprland/submap", "mpris"],
   "modules-center": ["hyprland/window"],
   "modules-right": [
-    "tray",
-    "mpris",
-    "hyprland/submap",
-    "pulseaudio/slider",
-    "pulseaudio",
-    "cpu",
-    "memory",
-    "custom/temps",
-    "custom/health",
     "custom/yog",
-    "custom/tindalos",
+    "group/system",
+    "group/audio",
+    "group/status",
+    "tray",
     "clock",
   ],
+  "group/system": {
+    "orientation": "inherit",
+    "modules": ["cpu", "memory", "custom/temps"],
+  },
+  // Hover to reveal the slider; scrolling over the volume also works.
+  "group/audio": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 250,
+      "transition-left-to-right": false,
+    },
+    "modules": ["pulseaudio", "pulseaudio/slider"],
+  },
+  "group/status": {
+    "orientation": "inherit",
+    "modules": ["custom/tindalos", "custom/health"],
+  },
   "hyprland/workspaces": {
     "disable-scroll": true,
-    "format": "{name} {icon}",
-    "format-icons": {
-      "active": " ",
-      "default": " ",
-    },
+    "format": "{name}",
     "persistent-workspaces": {
       "1": [],
       "2": [],
@@ -33,7 +45,7 @@
     },
   },
   "tray": {
-    "icon-size": 28,
+    "icon-size": 22,
     "spacing": 10,
     "show-passive-items": true,
   },
@@ -55,20 +67,20 @@
       "playing": "",
       "stopped": "",
     },
-    "max-length": 50,
+    "max-length": 44,
   },
   "clock": {
     "timezone": "America/Sao_Paulo",
     "tooltip-format": "<big>{:%Y-%m-%d %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format": "{:%H:%M %d/%m}",
+    "format": "{:%d/%m  <b>%H:%M</b>}",
     "interval": 10,
   },
   "cpu": {
-    "format": "{usage}% ",
+    "format": "\uf4bc {usage}%",
     "tooltip": false,
   },
   "memory": {
-    "format": "{}% ",
+    "format": "\uefc5 {}%",
   },
   "custom/temps": {
     "exec": "$HOME/.config/waybar/temps.sh",
@@ -91,7 +103,7 @@
     "return-type": "json",
     "format": "{text}",
     "interval": 60,
-    "max-length": 48,
+    "max-length": 36,
   },
   "custom/tindalos": {
     "exec": "$HOME/.local/bin/tindalos waybar",
@@ -104,23 +116,27 @@
   },
   "hyprland/window": {
     "separate-outputs": true,
+    "icon": true,
+    "icon-size": 20,
+    "max-length": 64,
+    "rewrite": {
+      "(.*) (?:\u2014|-) Zen Browser": "$1",
+    },
   },
   "pulseaudio": {
-    "format": "{volume}%  {icon}  {format_source}",
-    "format-bluetooth": "{volume}% {icon} {format_source}",
-    "format-bluetooth-muted": " {icon} {format_source}",
-    "format-muted": " {format_source}",
-    "format-source": "{volume}% ",
-    "format-source-muted": "",
+    "format": "{icon} {volume}%  {format_source}",
+    "format-bluetooth": "{icon} \uf294 {volume}%  {format_source}",
+    "format-bluetooth-muted": "\ueee8 \uf294  {format_source}",
+    "format-muted": "\ueee8 off  {format_source}",
+    "format-source": "\uf130",
+    "format-source-muted": "\uf131",
     "format-icons": {
-      "headphone": "",
-      "hands-free": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", "", ""],
+      "headphone": "\uf025",
+      "headset": "\uf025",
+      "hands-free": "\uf025",
+      "default": ["\uf026", "\uf027", "\uf028"],
     },
-    // "on-click": "pwvucontrol"
+    "tooltip-format": "{desc}\nMic: {source_volume}%",
+    "on-click": "pavucontrol",
   },
 }

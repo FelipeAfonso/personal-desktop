@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Tray registry (org.kde.StatusNotifierWatcher) that outlives waybar.
+
+Waybar takes this bus name about 0.1 s before it registers itself as a tray
+host. Chromium/Electron apps such as Wispr Flow ask for
+IsStatusNotifierHostRegistered in that gap, get "false" and never show an icon.
+This service owns the name from login on and always answers "true". Waybar finds
+the name taken and acts only as a host; it takes over if this service stops.
+"""
+import sys
+
+from gi.repository import Gio, GLib
+
+NAME = "org.kde.StatusNotifierWatcher"
+PATH = "/StatusNotifierWatcher"
+XML = f"""<node><interface name="{NAME}">
+  <method name="RegisterStatusNotifierItem"><arg type="s" direction="in"/></method>
+  <method name="RegisterStatusNotifierHost"><arg type="s" direction="in"/></method>
+  <property name="RegisteredStatusNotifierItems" type="as" access="read"/>
+  <property name="IsStatusNotifierHostRegistered" type="b" access="read"/>
+  <property name="ProtocolVersion" type="i" access="read"/>
+  <signal name="StatusNotifierItemRegistered"><arg type="s"/></signal>
+  <signal name="StatusNotifierItemUnregistered"><arg type="s"/></signal>
+  <signal name="StatusNotifierHostRegistered"/>
+</interface></node>"""
+
+items = {}  # "busname/path" -> name watch id
+
+
+def emit(conn, iface, signal, args):
+    conn.emit_signal(None, PATH, iface, signal, args)
+
+
+def items_changed(conn, signal, key):
+    emit(conn, NAME, signal, GLib.Variant("(s)", (key,)))
+    changed = {"RegisteredStatusNotifierItems": GLib.Variant("as", list(items))}
+    emit(conn, "org.freedesktop.DBus.Properties", "PropertiesChanged",
+         GLib.Variant("(sa{sv}as)", (NAME, changed, [])))
+
+
+def register_item(conn, sender, service):
+    # Ayatana items pass an object path; the others pass their bus name.
+    if service.startswith("/"):
+        bus, path = sender, service
+    else:
+        bus, path = service, "/StatusNotifierItem"
+    key = bus + path
+    if key in items:
+        return
+
+    def vanished(_conn, _name):
+        watch = items.pop(key, None)
+        if watch is not None:
+            Gio.bus_unwatch_name(watch)
+            items_changed(conn, "StatusNotifierItemUnregistered", key)
+
+    items[key] = Gio.bus_watch_name_on_connection(
+        conn, bus, Gio.BusNameWatcherFlags.NONE, None, vanished)
+    items_changed(conn, "StatusNotifierItemRegistered", key)
+
+
+def on_call(conn, sender, _path, _iface, method, params, invocation):
+    if method == "RegisterStatusNotifierItem":
+        register_item(conn, sender, params.unpack()[0])
+    else:
+        emit(conn, NAME, "StatusNotifierHostRegistered", None)
+    invocation.return_value(None)
+
+
+def on_get(_conn, _sender, _path, _iface, prop):
+    return {
+        "RegisteredStatusNotifierItems": GLib.Variant("as", list(items)),
+        "IsStatusNotifierHostRegistered": GLib.Variant("b", True),
+        "ProtocolVersion": GLib.Variant("i", 0),
+    }[prop]
+
+
+def adopt_items(conn):
+    """Copy the list from a watcher we are replacing.
+
+    A direct handover never leaves the name unowned, and Qt apps (Insync) only
+    register again after it has been.
+    """
+    try:
+        reply = conn.call_sync(
+            NAME, PATH, "org.freedesktop.DBus.Properties", "Get",
+            GLib.Variant("(ss)", (NAME, "RegisteredStatusNotifierItems")),
+            GLib.VariantType("(v)"), Gio.DBusCallFlags.NO_AUTO_START, 2000, None)
+    except GLib.Error:
+        return  # nobody owns the name, the normal case at login
+    for key in reply.unpack()[0]:
+        bus, slash, path = key.partition("/")
+        register_item(conn, bus, bus if path == "StatusNotifierItem" else slash + path)
+
+
+def on_bus(conn, _name):
+    adopt_items(conn)
+    iface = Gio.DBusNodeInfo.new_for_xml(XML).interfaces[0]
+    conn.register_object(PATH, iface, on_call, on_get, None)
+
+
+Gio.bus_own_name(Gio.BusType.SESSION, NAME, Gio.BusNameOwnerFlags.REPLACE,
+                 on_bus, None, lambda *_: sys.exit("lost " + NAME))
+GLib.MainLoop().run()

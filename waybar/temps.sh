@@ -16,4 +16,4 @@ else
   cls="normal"
 fi
 
-echo '{"text":" CPU '$cpu'°C GPU '$gpu'°C","tooltip":"CPU (Tctl): '$cpu'°C\rGPU (edge): '$gpu'°C","class":"'$cls'"}'
+echo '{"text":" '$cpu'° '$gpu'°","tooltip":"CPU (Tctl): '$cpu'°C\rGPU (edge): '$gpu'°C","class":"'$cls'"}'

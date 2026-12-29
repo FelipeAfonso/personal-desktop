@@ -29,6 +29,7 @@ fstrim.timer
 snapper-cleanup.timer
 
 # user
+sni-watcher.service
 t3code-hide-appimagekit.path
 appimagelauncherd.service
 t3code.service
