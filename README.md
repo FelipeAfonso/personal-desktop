@@ -143,7 +143,7 @@ MangoHud/ xkb/                    custom XKB layout "cust"
 Known manual gaps (not in any list): the SDDM "silent" theme
 (`/usr/share/sddm/themes/silent`, no package owns it), ckb-next + OpenLinkHub
 RGB profiles, AppImages under `~/Applications` (T3 Code, OpenWhispr, Awakened
-PoE Trade), kwallet contents.
+PoE Trade, Exiled Exchange 2), kwallet contents.
 
 ## Secrets (one-time bootstrap)
 
