@@ -1,16 +1,15 @@
 {
   "layer": "top",
-  "height": 48,
+  "height": 60,
   "spacing": 8,
   // Pick up new wallust colors in place. Restarting waybar instead races tray
   // apps re-registering, and the loser's icon stays missing (Wispr Flow).
   "reload_style_on_change": true,
   // GTK pushes the center off-center once either side is wider than half the
   // screen minus half the title. Text modules carry max-length for that reason.
-  "modules-left": ["hyprland/workspaces", "hyprland/submap", "mpris"],
+  "modules-left": ["hyprland/workspaces", "hyprland/submap", "mpris", "custom/yog"],
   "modules-center": ["hyprland/window"],
   "modules-right": [
-    "custom/yog",
     "group/system",
     "group/audio",
     "group/status",
@@ -45,7 +44,7 @@
     },
   },
   "tray": {
-    "icon-size": 22,
+    "icon-size": 28,
     "spacing": 10,
     "show-passive-items": true,
   },
@@ -117,7 +116,7 @@
   "hyprland/window": {
     "separate-outputs": true,
     "icon": true,
-    "icon-size": 20,
+    "icon-size": 26,
     "max-length": 64,
     "rewrite": {
       "(.*) (?:\u2014|-) Zen Browser": "$1",

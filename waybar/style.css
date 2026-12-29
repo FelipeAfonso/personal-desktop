@@ -6,7 +6,7 @@
 
 * {
     font-family: "Geist Mono", "Symbols Nerd Font", sans-serif;
-    font-size: 16px;
+    font-size: 20px;
     min-height: 0;
 }
 
@@ -30,7 +30,7 @@ window#waybar.hidden {
 #tray,
 #clock {
     margin: 8px 0;
-    padding: 0 12px;
+    padding: 0 14px;
     border-radius: 8px;
     background-color: alpha(@background, 0.82);
     color: @foreground;
@@ -52,9 +52,9 @@ window#waybar.empty #window {
 }
 
 #workspaces button {
-    min-width: 20px;
-    margin: 4px 2px;
-    padding: 0 4px;
+    min-width: 26px;
+    margin: 5px 2px;
+    padding: 0 5px;
     border: none;
     border-radius: 5px;
     box-shadow: none;
