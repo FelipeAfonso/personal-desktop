@@ -9,7 +9,7 @@ follow = mouse
 width = 300
 height = 300
 origin = top-right
-offset = 20x10
+offset = 12x12
 indicate_hidden = yes
 shrink = yes
 
@@ -39,7 +39,7 @@ show_indicators = yes
 sticky_history = no
 history_length = 20
 always_run_script = true
-corner_radius = 6
+corner_radius = 12
 icon_position = left
 max_icon_size = 80
 

@@ -62,8 +62,10 @@ hl.config({
     },
 
     general = {
-        gaps_in     = 5,
-        gaps_out    = 20,
+        -- 12px between everything. gaps_in counts once per window, so 6 + 6.
+        -- Waybar, dunst and the yog panel use the same 12px.
+        gaps_in     = 6,
+        gaps_out    = 12,
         border_size = 4,
         -- Border colors come from hyprland-colors.lua (wallust)
 
@@ -74,7 +76,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 7,
+        rounding = 8, -- plus border_size = 12px outer radius, same as the bar pills
 
         blur = {
             enabled           = true,

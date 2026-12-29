@@ -29,21 +29,22 @@ window#waybar.hidden {
 #status,
 #tray,
 #clock {
-    margin: 8px 0;
+    /* No bottom margin: gaps_out already separates the bar from windows. */
+    margin: 12px 0 0;
     padding: 0 14px;
-    border-radius: 8px;
+    border-radius: 12px;
     background-color: alpha(@background, 0.82);
     color: @foreground;
 }
 
 /* Line the outer pills up with Hyprland's gaps_out. */
 #workspaces {
-    margin-left: 20px;
-    padding: 0 4px;
+    margin-left: 12px;
+    padding: 0 3px;
 }
 
 #clock {
-    margin-right: 20px;
+    margin-right: 12px;
 }
 
 /* No empty pill on an empty workspace. */
@@ -56,7 +57,7 @@ window#waybar.empty #window {
     margin: 5px 2px;
     padding: 0 5px;
     border: none;
-    border-radius: 5px;
+    border-radius: 7px;
     box-shadow: none;
     text-shadow: none;
     background: transparent;

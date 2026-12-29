@@ -1,7 +1,7 @@
 {
   "layer": "top",
-  "height": 60,
-  "spacing": 8,
+  "height": 56,
+  "spacing": 12,
   // Pick up new wallust colors in place. Restarting waybar instead races tray
   // apps re-registering, and the loser's icon stays missing (Wispr Flow).
   "reload_style_on_change": true,

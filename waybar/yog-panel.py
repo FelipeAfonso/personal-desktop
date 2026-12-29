@@ -59,8 +59,8 @@ class Panel:
         GtkLayerShell.set_layer(self.window, GtkLayerShell.Layer.TOP)
         GtkLayerShell.set_anchor(self.window, GtkLayerShell.Edge.TOP, True)
         GtkLayerShell.set_anchor(self.window, GtkLayerShell.Edge.RIGHT, True)
-        GtkLayerShell.set_margin(self.window, GtkLayerShell.Edge.TOP, 4)
-        GtkLayerShell.set_margin(self.window, GtkLayerShell.Edge.RIGHT, 20)
+        GtkLayerShell.set_margin(self.window, GtkLayerShell.Edge.TOP, 12)
+        GtkLayerShell.set_margin(self.window, GtkLayerShell.Edge.RIGHT, 12)
         GtkLayerShell.set_keyboard_mode(self.window, GtkLayerShell.KeyboardMode.ON_DEMAND)
 
         os.makedirs(DATA, exist_ok=True)
