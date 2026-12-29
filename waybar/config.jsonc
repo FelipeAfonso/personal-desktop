@@ -12,7 +12,7 @@
   "modules-right": [
     "group/system",
     "group/audio",
-    "group/status",
+    "custom/tindalos",
     "tray",
     "clock",
   ],
@@ -28,10 +28,6 @@
       "transition-left-to-right": false,
     },
     "modules": ["pulseaudio", "pulseaudio/slider"],
-  },
-  "group/status": {
-    "orientation": "inherit",
-    "modules": ["custom/tindalos", "custom/health"],
   },
   "hyprland/workspaces": {
     "disable-scroll": true,
@@ -86,14 +82,6 @@
     "return-type": "json",
     "format": "{text}",
     "interval": 5,
-  },
-  "custom/health": {
-    "exec": "$HOME/.config/waybar/health-reminder.sh",
-    "on-click": "$HOME/.config/waybar/health-reminder.sh --toggle",
-    "return-type": "json",
-    "format": "{text}",
-    "interval": 5,
-    "signal": 8,
   },
   "custom/yog": {
     "exec": "$HOME/.config/waybar/yog.sh",

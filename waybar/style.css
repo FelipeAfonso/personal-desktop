@@ -26,7 +26,7 @@ window#waybar.hidden {
 #custom-yog,
 #system,
 #audio,
-#status,
+#custom-tindalos,
 #tray,
 #clock {
     /* No bottom margin: gaps_out already separates the bar from windows. */
@@ -89,8 +89,7 @@ window#waybar.empty #window {
 
 /* Modules inside a group share its pill. */
 #memory,
-#custom-temps,
-#custom-health {
+#custom-temps {
     margin-left: 16px;
 }
 
@@ -125,10 +124,6 @@ window#waybar.empty #window {
     border: none;
     border-radius: 4px;
     background-color: @color6;
-}
-
-#custom-health.inactive {
-    opacity: 0.45;
 }
 
 /* yog: next commitment. Quiet by default, filled when it is close or running. */
