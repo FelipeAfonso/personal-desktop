@@ -10,8 +10,10 @@ application/xhtml+xml=zen.desktop
 application/x-extension-xhtml=zen.desktop
 application/x-extension-xht=zen.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
-x-scheme-handler/t3code=t3code-url-handler.desktop
+x-scheme-handler/t3code=com.t3tools.T3Code.desktop
 x-scheme-handler/wowup=WowUpCf.desktop
+x-scheme-handler/codex=chatgpt.desktop
+x-scheme-handler/wispr-flow=ai.wispr.Flow.desktop
 
 [Added Associations]
 x-scheme-handler/http=zen.desktop;

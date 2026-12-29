@@ -1,3 +1,5 @@
+-- Wispr Flow: starts it at login. Added by its installer, removed by its --uninstall.
+hl.on("hyprland.start", function() hl.exec_cmd("\"/home/felipe/.config/wispr-flow/hyprland-autostart\"") end)
 -- Hyprland Lua config (new format, Hyprland >= 0.55)
 -- Refer to https://wiki.hypr.land/Configuring/Start/
 
@@ -221,3 +223,4 @@ end)
 -- NOTE: openwhispr-binds.conf (hyprlang, managed by OpenWhispr) is no longer
 -- sourced — it currently contains no binds. If OpenWhispr writes binds there,
 -- they need to be mirrored here manually.
+pcall(require, "/home/felipe/.config/hypr/openwhispr-binds.lua")
